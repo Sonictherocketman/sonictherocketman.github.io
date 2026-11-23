@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Simulating Success with Physics - BiteofanApple</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="fediverse:creator" content="@sonicrocketman@mastodon.social">
+    <link rel="icon" type="image/png" href="/images/misc/logo-sm.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/images/misc/favicon.png">
+    <link rel="preload" href="/bin/Newsreader/Newsreader-VariableFont_opsz,wght.ttf" as="font" />
+
+    <link rel="stylesheet" type="text/css" href="/bin/css/stylesheet.css?v=3.0">
+    <link rel="stylesheet" type="text/css" href="/bin/css/mobile.css?v=3.0">
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml"/>
+    <link rel="alternate" type="application/json" title="JSON Feed" href="/feed.json"/>
+    
+  <meta property="og:title" content="Simulating Success with Physics" />
+  
+  <meta property="og:description" content="Using a simple physical simulation to imagine the &#39;ecosystem of success&#39;." />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brianschrader.com/archive/simulating-success-with-physics/" />
+  
+  <meta property="og:image" content="/images/blog/success-simulation.jpg" />
+  
+
+  </head>
+  <body>
+    <div id="content">
+      <div class="nav-container">
+  <nav class="nav">
+    <div class="nav-item nav-brand">
+      <a href="/" class="site-title">
+        BiteofanApple
+      </a>
+      <span
+        class="author-tag hide-on-mobile"
+      >
+        by <a href="/about/">Brian Schrader</a>
+      </span>
+    </div>
+    
+    <div class="nav-item"><a href="/archive/">Archive</a></div>
+    <div class="nav-item"><a href="/about/">About</a></div>
+    <div class="nav-item"><a href="https://skyrocket.software">Apps</a></div>
+    
+  </nav>
+</div>
+      
+  <div class="bars">
+    <div class="main-bar">
+      <article class="h-entry">
+        <a href="/" class="u-author"></a>
+        <div class="post">
+          <div class="article-title">
+            <h1 class="p-name">
+              <a href="/archive/simulating-success-with-physics/" title="Simulating Success with Physics">
+                
+                Simulating Success With Physics
+                
+              </a>
+            </h1>
+            <small>
+              <time class="dt-published" datetime="2026-11-23T16:31:00">
+                November 23, 2026
+              </time>
+            </small>
+          </div>
+
+          <div class="article-content e-content">
+            <p>What makes a person successful in life? People credit fame, money, family, effort, and random chance. Certainly all of these play some part. But how much should we credit each of these on a person-by-person basis? Perhaps a better question might be, can we get an intuition for what it means to be successful in these ways? Not for how success feels, but for how the chaotic system of success in the real world behaves?</p>
+<p>I'm not sure, but we can try.</p>
+<p>I love physical analogues for complex topics, even if they're slightly wrong. I find analogues useful because they can make a tricky concept easier to grasp and they can occasionally surface novel intuitions. As <a href="https://youtu.be/rB83DpBJQsE?si=IDMaP-qO--RhIyyR&amp;t=89">Grant from 3Blue1Brown</a> explained when talking about Maxwell's equations:</p>
+<blockquote>
+<p>An important idea which regularly goes unsaid is that you can often understand a vector field which represents one physical phenomenon better by imagining: <q>What if it represented a different physical phenomenon?</q> What if [vectors] representing gravitational force instead defined a fluid flow?</p>
+</blockquote>
+<div class="image-right" style="width: 320px;">
+  <img src="/images/blog/gravity-fluid.jpg" style="max-width: 100%;">
+  <center><small>Photo Credit: 3Blue1Brown, YouTube</small></center>
+</div>
+
+<p>In that spirit, let's try to make a physical simulation of how one can think about success. If we simplify and say that, whatever success is, more of it is better we can model success as being a simple value on a 2-D axis. The higher <q>up</q> on the chart one goes, the more successful they are. Let's call some point near the top of the chart <em>Successful</em> and assume that once you become successful you stay that way (or die). Everyone wants to be successful to varying degrees and that want changes over time, so we should give each individual in our simulation some randomized inclination to do so (some innate force) that pulls them upward. Now, not all people imagine success the same way and so we can make the vectors wobble left and right to track an individual's changing picture of their path to success. Next, we can model the various forces of the world which drain one's resources and time away from this goal as a sort of <q>gravity</q> pulling them down.</p>
+<p><div class="midroll newsletter-callout">
+  <div class="callout text-center">
+    <div id="prompt">
+      <noscript>
+        Enjoying this post?
+      </noscript>
+    </div>
+    <a
+      href="https://sendfox.com/brianschrader/"
+      title="Subscribe to the newsletter"
+      class="subscribe"
+      target="_blank"
+    >
+      ✉️&nbsp;Subscribe to the Newsletter!
+    </a>
+  </div>
+</div>
+<script>
+(() => {
+  const prompts = [
+    'Enjoying this post?',
+    'Like what you see?',
+    'Cough cough...',
+    'Posts like this, in your inbox!',
+    'Consider subscribing!',
+    'Support this blog!',
+    'Really appreciate it if you...'
+  ];
+  const el = document.getElementById('prompt');
+  el.textContent = prompts[Math.floor(Math.random(0) * prompts.length)];
+})();
+</script></p>
+<p>Likewise in a social world, it's impossible to become successful at anything significant without other people's help, so we can assume that people can influence each other (helping and hurting), and that doing so expends some of their own energy too. This last assumption is pretty suspect, but it allows us to model person-to-person interactions as simple elastic collisions (i.e. like billiard balls) which is incredibly convenient.</p>
+<p>Finally, since life is short, we'll assign a counter to each ball that times out after a certain random period. Once it does, the ball fades from view and a new ball spawns at a random position on the board.</p>
+<div id="ball-drop-container" style="text-align:center; margin: 2em 0;">
+  <noscript>
+   <img src="/images/blog/success-simulation.jpg" class="image-center" style="width: 350px;">
+  </noscript>
+  <canvas id="ball-drop-canvas"></canvas>
+  <center><small>A simulation of success modelled as a bunch of bouncing billiard balls. The longer the little arrow, the more the <q>individual</q> is <q>trying</q> to succeed.</small></center>
+</div>
+<script>
+window.BALL_CONFIG = {
+    W: 400, H: 300,
+    numBalls: 100,
+    forceMagMax: 150,
+    thresholdFraction: 0.9,
+    maxRuntime: 30,
+}
+</script>
+<script src="/other-projects/ball-drop/ball-drop.js"></script>
+
+<p>What we have then is a sort of sloped billiard table model of success in which balls compete to get to the end but compete against gravity and each other to do so. Some people, as you can see by watching the simulation, make it by sheer dumb luck: being born at the right place and time. Others rely entirely on who they know (i.e. who they interacted with), while most never make it to their goal. Some get tantalizingly close before getting knocked down by a chance encounter and others strive all their lives to die out too close to the end.</p>
+<p>It's a (somewhat) silly and ultimately zero-sum model of the world, one that is wrong on several levels, but building it in the first place is what allowed me to more concretely see what assumptions I was otherwise implicitly making.</p>
+<p>Expect more like this here in the future because building models of the world is fun, and it's a great way to think through the increasingly complex problems of our age.</p>
+          </div>
+
+          <hr />
+
+          <div style="display: flex; justify-content: space-between;">
+            <div>
+              
+              
+              <small>
+                Filed under:
+                <span class="tags article-content">
+                  
+                    <a href="/tags.html#tag-math" title="math" class="tag">math</a>,
+                  
+                    <a href="/tags.html#tag-simulation" title="simulation" class="tag">simulation</a>
+                  
+                </span>
+              </small><br />
+              
+              <small style="display: block;" class="u-in-reply-to h-cite article-content">
+                Have thoughts?
+                <a href="/about/#:~:text=Contact%20Me-,Shoot%20me%20an%20email,-at">
+                Shoot me an email</a>.
+              </small>
+            </div>
+          </div>
+
+          
+            <br>
+            <div class="midroll newsletter-callout">
+  <div class="callout text-center">
+    <div id="prompt">
+      <noscript>
+        Enjoying this post?
+      </noscript>
+    </div>
+    <a
+      href="https://sendfox.com/brianschrader/"
+      title="Subscribe to the newsletter"
+      class="subscribe"
+      target="_blank"
+    >
+      ✉️&nbsp;Subscribe to the Newsletter!
+    </a>
+  </div>
+</div>
+<script>
+(() => {
+  const prompts = [
+    'Enjoying this post?',
+    'Like what you see?',
+    'Cough cough...',
+    'Posts like this, in your inbox!',
+    'Consider subscribing!',
+    'Support this blog!',
+    'Really appreciate it if you...'
+  ];
+  const el = document.getElementById('prompt');
+  el.textContent = prompts[Math.floor(Math.random(0) * prompts.length)];
+})();
+</script>
+          
+
+          
+          
+          <div class="thread-strip">
+            <div class="thread-eyebrow">
+              Part of &middot; <a href="/threads.html#thread-math-and-physics/">Math &amp; Physics</a>
+            </div>
+            <div class="thread-track">
+              
+                
+                <span class="thread-step current">
+                  <div class="thread-dot"></div>
+                  <span class="thread-step-title">Simulating Success with Physics</span>
+                </span>
+                
+              
+                
+                <a class="thread-step" href="/archive/what-is-potential-energy-really/">
+                  <div class="thread-dot"></div>
+                  <span class="thread-step-title">What is Potential Energy, Really?</span>
+                </a>
+                
+              
+                
+                <a class="thread-step" href="/archive/the-true-expense-of-nature/">
+                  <div class="thread-dot"></div>
+                  <span class="thread-step-title">The True Expense of Nature</span>
+                </a>
+                
+              
+              
+                <div class="text-center">
+                  &vellip;
+                  <div class="thread-eyebrow" style="margin: 0; padding: 0;">
+                    3 more
+                  </div>
+                  &vellip;
+                </div>
+                
+                  
+                  <a class="thread-step" href="/archive/fun-with-math-calculating-multiplicative-persistence/">
+                    <div class="thread-dot"></div>
+                    <span class="thread-step-title">Fun with Math: Calculating Multiplicative Persistence</span>
+                  </a>
+                  
+                
+              
+            </div>
+          </div>
+          
+        </div>
+      </article>
+    </div>
+    <div class="side-bar">
+      
+<div class="promotion">
+  
+  <script src="https://shoutouts.page/embed/sRGtA2wwnhW-dAPFXEBy.js" defer></script>
+  
+</div>
+
+
+<div id="search"></div>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    new PagefindUI({ element: "#search", showSubResults: true, baseUrl: "/archive" });
+  });
+</script>
+
+<div class="newsletter-callout">
+  <a
+    href="https://sendfox.com/brianschrader/"
+    title="Subscribe to the newsletter"
+    class="subscribe text-center"
+    target="_blank"
+  >
+    ✉️ Newsletter
+  </a>
+</div>
+
+
+
+<div class="sidebar-section hide-on-mobile" style="border-top: none;">
+  <div class="sidebar-label">
+    <a href="/threads.html#thread-math-and-physics/" style="color: #666; text-decoration: none;">Math &amp; Physics</a>
+  </div>
+  <div class="thread-posts">
+    
+    <div class="thread-post">
+      <span class="tdot tdot-current"></span>
+      
+        <span style="font-size:0.8rem; color:#1a1a1a; font-style:italic; line-height:1.4;">
+          Simulating Success With Physics
+        </span>
+      
+    </div>
+    
+    <div class="thread-post">
+      <span class="tdot"></span>
+      
+        <a href="/archive/what-is-potential-energy-really/">
+          What Is Potential Energy, Really?
+        </a>
+      
+    </div>
+    
+    <div class="thread-post">
+      <span class="tdot"></span>
+      
+        <a href="/archive/the-true-expense-of-nature/">
+          The True Expense Of Nature
+        </a>
+      
+    </div>
+    
+    
+      <div class="text-center">
+        &vellip;
+        <div class="thread-eyebrow" style="margin: 0; padding: 0;">
+          3 more
+        </div>
+        &vellip;
+      </div>
+    
+    
+    <div class="thread-post">
+      <span class="tdot"></span>
+      
+        <a href="/archive/fun-with-math-calculating-multiplicative-persistence/">
+          Fun With Math: Calculating Multiplicative Persistence
+        </a>
+      
+    </div>
+    
+    
+  </div>
+</div>
+
+
+<div class="sidebar-section">
+<div class="sidebar-label">Featured</div>
+<ul class="sidebar-list">
+  
+  <li><a href="/archive/with-flying-pen-when-mortals-sleep/" title="With Flying Pen, When Mortals Sleep" rel="nofollow">With Flying Pen, When Mortals Sleep</a></li>
+  
+  <li><a href="/archive/would-you-believe-that-this-is-it/" title="Would You Believe that This is It?" rel="nofollow">Would You Believe that This is It?</a></li>
+  
+  <li><a href="/archive/load-bearing-walls/" title="Load-Bearing Walls" rel="nofollow">Load-Bearing Walls</a></li>
+  
+  <li><a href="/archive/on-the-lies-depression-tells/" title="On the Lies Depression Tells" rel="nofollow">On the Lies Depression Tells</a></li>
+  
+  <li><a href="/archive/narrative-structure-and-the-principle-of-least-action/" title="Narrative Structure and the Principle of Least Action" rel="nofollow">Narrative Structure and the Principle of Least Action</a></li>
+  
+  <li><a href="/archive/science-models-and-squeaking-lead/" title="Science, Models, and Squeaking Lead" rel="nofollow">Science, Models, and Squeaking Lead</a></li>
+  
+  <li><a href="/archive/on-handwriting-and-switching-to-cursive/" title="On Handwriting and Switching to Cursive" rel="nofollow">On Handwriting and Switching to Cursive</a></li>
+  
+  <li><a href="/archive/on-the-web-the-best-outcome-is-email/" title="On the Web, the Best Outcome is Email" rel="nofollow">On the Web, the Best Outcome is Email</a></li>
+  
+  <li><a href="/archive/the-web-as-a-social-network/" title="The Web as a Social Network" rel="nofollow">The Web as a Social Network</a></li>
+  
+</ul>
+</div>
+
+<div class="sidebar-section">
+  <div class="sidebar-label">Recent</div>
+  <ul class="sidebar-list">
+    
+    <li><a href="/archive/read-blogs/" title="Read Blogs" rel="nofollow">Read Blogs</a></li>
+    
+    <li><a href="/archive/drawing-lines-vs-shading-in/" title="Drawing Boxes vs. Shading Them In" rel="nofollow">Drawing Boxes vs. Shading Them In</a></li>
+    
+    <li><a href="/archive/from-chicago-with-love/" title="From Chicago with Love" rel="nofollow">From Chicago with Love</a></li>
+    
+    <li><a href="/archive/lanterns-in-the-void-science-and-discovery/" title="Lanterns in the Void: Science and Discovery" rel="nofollow">Lanterns in the Void: Science and Discovery</a></li>
+    
+    <li><a href="/archive/that-first-and-last-question/" title="That First and Last Question" rel="nofollow">That First and Last Question</a></li>
+    
+    <li><a href="/archive/the-medieval-origin-of-the-phd-dissertation/" title="The Medieval Origin of the Ph.D. Dissertation" rel="nofollow">The Medieval Origin of the Ph.D. Dissertation</a></li>
+    
+    <li><a href="/archive/gatekeepers-are-dead-long-live-the-gatekeepers/" title="Gatekeepers are Dead, Long Live the Gatekeepers" rel="nofollow">Gatekeepers are Dead, Long Live the Gatekeepers</a></li>
+    
+    <li><a href="/archive/with-flying-pen-when-mortals-sleep/" title="With Flying Pen, When Mortals Sleep" rel="nofollow">With Flying Pen, When Mortals Sleep</a></li>
+    
+    <li><a href="/archive/what-is-potential-energy-really/" title="What is Potential Energy, Really?" rel="nofollow">What is Potential Energy, Really?</a></li>
+    
+    <li><a href="/archive/friendship-is-an-exponential-function/" title="Friendship is an Exponential Function" rel="nofollow">Friendship is an Exponential Function</a></li>
+    
+  </ul>
+</div>
+
+<div class="sidebar-section">
+  <div class="sidebar-label">Also me</div>
+  <ul class="group-list">
+    <li><a href="https://mastodon.social/@sonicrocketman" title="Mastodon" rel="nofollow me">Mastodon</a></li>
+    <li><a href="https://github.com/sonictherocketman/" title="GitHub" rel="nofollow me">GitHub</a></li>
+    <li><a href="https://en.gravatar.com/sonicrocketman" title="Gravatar" rel="nofollow me">Gravatar</a></li>
+    <li><a href="https://sonicrocketman.bandcamp.com" title="Bandcamp" rel="nofollow me">Bandcamp</a></li>
+    <li><a href="https://scholar.google.com/citations?user=tQi0VJ0AAAAJ" title="Google Scholar" rel="nofollow me">Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/sonicrocketman/" title="LinkedIn" rel="nofollow me">LinkedIn</a></li>
+  </ul>
+</div>
+
+<div class="sidebar-section">
+  <div class="sidebar-label">Resources</div>
+  <ul class="sidebar-list">
+    <li><a href="/archive/bibliography" title="Bibliography">Bibliography</a></li>
+    <li><a href="/archive/bookshelf" title="Book Recommendations">Book Recommendations</a></li>
+    <li><a href="/archive/recipes/" title="Food and Drink Recipes">Food &amp; Drink Recipes</a></li>
+    <li><a href="/archive/reading-report/" title="Reading Report">Books &amp; Reading Statistics</a></li>
+    <li><a href="/archive/drawing-of-the-day/" title="Drawing of the Day">Drawing of the Day</a></li>
+    <li><a href="/archive/daily-step-count--walking-statistics/" title="Daily Step Count &amp; Walking Statistics">Daily Step Count &amp; Walking Statistics</a></li>
+    <li><a href="/archive/ai-usage-policy/" title="AI Usage Policy">AI Usage Policy</a></li>
+    <li><a href="/threads.html" title="Posts by Tag">Threads</a></li>
+    <li><a href="/tags.html" title="Posts by Tag">Tags</a></li>
+  </ul>
+</div>
+
+
+<div class="sidebar-section">
+  <div class="sidebar-label">Tags</div>
+  <ul class="group-list">
+    
+      <li><a href="/tags.html#tag-programming" title="programming" class="tag">programming</a></li>
+    
+      <li><a href="/tags.html#tag-essay" title="essay" class="tag">essay</a></li>
+    
+      <li><a href="/tags.html#tag-software" title="software" class="tag">software</a></li>
+    
+      <li><a href="/tags.html#tag-software development" title="software development" class="tag">software development</a></li>
+    
+      <li><a href="/tags.html#tag-blogging" title="blogging" class="tag">blogging</a></li>
+    
+      <li><a href="/tags.html#tag-history" title="history" class="tag">history</a></li>
+    
+      <li><a href="/tags.html#tag-pine.blog" title="pine.blog" class="tag">pine.blog</a></li>
+    
+      <li><a href="/tags.html#tag-open web" title="open web" class="tag">open web</a></li>
+    
+      <li><a href="/tags.html#tag-writing" title="writing" class="tag">writing</a></li>
+    
+      <li><a href="/tags.html#tag-personal" title="personal" class="tag">personal</a></li>
+    
+  </div>
+</div>
+</div>
+    </div>
+  </div>
+
+  <div class="home-footer">
+  <div class="home-footer-inner">
+    <div>
+      <div class="foot-label">Feeds &amp; More</div>
+      <div class="feeds-more">
+        <a rel="alternate" href="/rss.xml">RSS Feed</a>
+        <a rel="alternate" href="/feed.json">JSON Feed</a>
+        <a rel="alternate" href="/llms.txt">For Agents/LLMs</a>
+        <a rel="status"
+               href="https://nine9s.cloud/s/e/74b2b428-f6b8-4c3f-bf9f-4d4b21404578"
+               target="_blank">Status Page</a></li>
+      </div>
+    </div>
+    <div>
+      <div class="foot-label">Blogroll</div>
+      <div class="blogroll">
+      
+        <a href="https://www.manton.org" rel="nofollow">Manton Reece</a>
+      
+        <a href="https://acoup.blog" rel="nofollow">A Collection of Unmitigated Pedantry</a>
+      
+        <a href="https://aaronparecki.com/" rel="nofollow">Aaron Parecki</a>
+      
+        <a href="https://www.slowboring.com" rel="nofollow">Slow Boring</a>
+      
+        <a href="https://treyhunner.com" rel="nofollow">Trey Hunner</a>
+      
+        <a href="https://www.mnot.net/blog/" rel="nofollow">mark nottingham</a>
+      
+        <a href="http://globalspin.com" rel="nofollow">Global Spin</a>
+      
+        <a href="https://iifrp.org" rel="nofollow">IIFRP.org</a>
+      
+        <a href="http://mattgemmell.com/" rel="nofollow">Matt Gemmell</a>
+      
+        <a href="http://jvns.ca/" rel="nofollow">Julia Evans</a>
+      
+        <a href="https://www.youtube.com/@SabineHossenfelder" rel="nofollow">Sabine Hossenfelder</a>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Federation -->
+  <a href="https://fed.brid.gy/"></a>
+
+    </div>
+  </body>
+  <script src="/pagefind/pagefind-ui.js"></script>
+</html>

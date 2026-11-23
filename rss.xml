@@ -1,5 +1,71 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>BiteofanApple</title><link>http://brianschrader.com</link><description>Thoughts, and ramblings about technology, programming, history,
- and whatever else I'm interested in.</description><language>en-US</language><image><url>https://www.gravatar.com/avatar/11b074a636e00292c98e3e60f7e16595</url><title>Brian Schrader</title><link>http://brianschrader.com</link></image><lastBuildDate>Mon, 16 Nov 2026 18:12:30 +0000</lastBuildDate><generator>sonicrocketman-feed-generator/v2.0</generator><atom:link href="https://brianschrader.com/rss.xml" rel="self" type="application/rss+xml"/><category>programming</category><category>history</category><category>science</category><category>personal</category><category>technology</category><item><guid isPermaLink="true">http://brianschrader.com/archive/read-blogs</guid><pubDate>Mon, 09 Nov 2026 16:46:00 -0800</pubDate><category>blogging</category><title>Read Blogs</title><link>https://brianschrader.com/archive/read-blogs/</link><description><![CDATA[<p>I was reading <a href="https://michaelheap.com/i-dont-want-the-details/">a random blog post</a> the other day, after watching a video about <a href="https://www.youtube.com/watch?v=zCvPPaIN5Ew">how social media platforms incentivize rage bait content</a> and suddenly a thought hit me.</p>
+ and whatever else I'm interested in.</description><language>en-US</language><image><url>https://www.gravatar.com/avatar/11b074a636e00292c98e3e60f7e16595</url><title>Brian Schrader</title><link>http://brianschrader.com</link></image><lastBuildDate>Mon, 23 Nov 2026 16:34:57 +0000</lastBuildDate><generator>sonicrocketman-feed-generator/v2.0</generator><atom:link href="https://brianschrader.com/rss.xml" rel="self" type="application/rss+xml"/><category>programming</category><category>history</category><category>science</category><category>personal</category><category>technology</category><item><guid isPermaLink="true">http://brianschrader.com/archive/simulating-success-with-physics</guid><pubDate>Mon, 23 Nov 2026 16:31:00 -0800</pubDate><category>math</category><category>simulation</category><title>Simulating Success with Physics</title><link>https://brianschrader.com/archive/simulating-success-with-physics/</link><description><![CDATA[<p>What makes a person successful in life? People credit fame, money, family, effort, and random chance. Certainly all of these play some part. But how much should we credit each of these on a person-by-person basis? Perhaps a better question might be, can we get an intuition for what it means to be successful in these ways? Not for how success feels, but for how the chaotic system of success in the real world behaves?</p>
+<p>I'm not sure, but we can try.</p>
+<p>I love physical analogues for complex topics, even if they're slightly wrong. I find analogues useful because they can make a tricky concept easier to grasp and they can occasionally surface novel intuitions. As <a href="https://youtu.be/rB83DpBJQsE?si=IDMaP-qO--RhIyyR&amp;t=89">Grant from 3Blue1Brown</a> explained when talking about Maxwell's equations:</p>
+<blockquote>
+<p>An important idea which regularly goes unsaid is that you can often understand a vector field which represents one physical phenomenon better by imagining: <q>What if it represented a different physical phenomenon?</q> What if [vectors] representing gravitational force instead defined a fluid flow?</p>
+</blockquote>
+<div class="image-right" style="width: 320px;">
+  <img src="/images/blog/gravity-fluid.jpg" style="max-width: 100%;">
+  <center><small>Photo Credit: 3Blue1Brown, YouTube</small></center>
+</div>
+
+<p>In that spirit, let's try to make a physical simulation of how one can think about success. If we simplify and say that, whatever success is, more of it is better we can model success as being a simple value on a 2-D axis. The higher <q>up</q> on the chart one goes, the more successful they are. Let's call some point near the top of the chart <em>Successful</em> and assume that once you become successful you stay that way (or die). Everyone wants to be successful to varying degrees and that want changes over time, so we should give each individual in our simulation some randomized inclination to do so (some innate force) that pulls them upward. Now, not all people imagine success the same way and so we can make the vectors wobble left and right to track an individual's changing picture of their path to success. Next, we can model the various forces of the world which drain one's resources and time away from this goal as a sort of <q>gravity</q> pulling them down.</p>
+<p><div class="midroll newsletter-callout">
+  <div class="callout text-center">
+    <div id="prompt">
+      <noscript>
+        Enjoying this post?
+      </noscript>
+    </div>
+    <a
+      href="https://sendfox.com/brianschrader/"
+      title="Subscribe to the newsletter"
+      class="subscribe"
+      target="_blank"
+    >
+      ✉️&nbsp;Subscribe to the Newsletter!
+    </a>
+  </div>
+</div>
+<script>
+(() => {
+  const prompts = [
+    'Enjoying this post?',
+    'Like what you see?',
+    'Cough cough...',
+    'Posts like this, in your inbox!',
+    'Consider subscribing!',
+    'Support this blog!',
+    'Really appreciate it if you...'
+  ];
+  const el = document.getElementById('prompt');
+  el.textContent = prompts[Math.floor(Math.random(0) * prompts.length)];
+})();
+</script></p>
+<p>Likewise in a social world, it's impossible to become successful at anything significant without other people's help, so we can assume that people can influence each other (helping and hurting), and that doing so expends some of their own energy too. This last assumption is pretty suspect, but it allows us to model person-to-person interactions as simple elastic collisions (i.e. like billiard balls) which is incredibly convenient.</p>
+<p>Finally, since life is short, we'll assign a counter to each ball that times out after a certain random period. Once it does, the ball fades from view and a new ball spawns at a random position on the board.</p>
+<div id="ball-drop-container" style="text-align:center; margin: 2em 0;">
+  <noscript>
+   <img src="/images/blog/success-simulation.jpg" class="image-center" style="width: 350px;">
+  </noscript>
+  <canvas id="ball-drop-canvas"></canvas>
+  <center><small>A simulation of success modelled as a bunch of bouncing billiard balls. The longer the little arrow, the more the <q>individual</q> is <q>trying</q> to succeed.</small></center>
+</div>
+<script>
+window.BALL_CONFIG = {
+    W: 400, H: 300,
+    numBalls: 100,
+    forceMagMax: 150,
+    thresholdFraction: 0.9,
+    maxRuntime: 30,
+}
+</script>
+<script src="/other-projects/ball-drop/ball-drop.js"></script>
+
+<p>What we have then is a sort of sloped billiard table model of success in which balls compete to get to the end but compete against gravity and each other to do so. Some people, as you can see by watching the simulation, make it by sheer dumb luck: being born at the right place and time. Others rely entirely on who they know (i.e. who they interacted with), while most never make it to their goal. Some get tantalizingly close before getting knocked down by a chance encounter and others strive all their lives to die out too close to the end.</p>
+<p>It's a (somewhat) silly and ultimately zero-sum model of the world, one that is wrong on several levels, but building it in the first place is what allowed me to more concretely see what assumptions I was otherwise implicitly making.</p>
+<p>Expect more like this here in the future because building models of the world is fun, and it's a great way to think through the increasingly complex problems of our age.</p>]]></description></item><item><guid isPermaLink="true">http://brianschrader.com/archive/read-blogs</guid><pubDate>Mon, 09 Nov 2026 16:46:00 -0800</pubDate><category>blogging</category><title>Read Blogs</title><link>https://brianschrader.com/archive/read-blogs/</link><description><![CDATA[<p>I was reading <a href="https://michaelheap.com/i-dont-want-the-details/">a random blog post</a> the other day, after watching a video about <a href="https://www.youtube.com/watch?v=zCvPPaIN5Ew">how social media platforms incentivize rage bait content</a> and suddenly a thought hit me.</p>
 <div class="image-right" style="width: 200px; max-height: unset;">
   <img src="/images/blog/blogs-list.jpg" style="max-width: 100%; border-radius: 3px; padding: 0;">
   <center><small>A small sample of the 300+ blogs I currently follow.</small></center>
@@ -781,44 +847,4 @@ document.getElementById("defaultOpen").click();
 </div>
 <div class="footnote">
     <sup>2</sup> No I have no idea why T and V were the chosen names for these. Susskind in his class didn't either, but neither of us have looked it up.
-</div>]]></description></item><item><guid isPermaLink="true">http://brianschrader.com/archive/friendship-is-an-exponential-function</guid><pubDate>Mon, 13 Jul 2026 16:02:00 -0800</pubDate><category>essay</category><category>personal</category><title>Friendship is an Exponential Function</title><link>https://brianschrader.com/archive/friendship-is-an-exponential-function/</link><description><![CDATA[<script src="/other-projects/plotFns.js"></script>
-
-<p>What allows you to make friends and to keep them? Being a social person helps with making friends, surely. As does putting in the effort to be a good friend. But I'm sure we've all had the experience of wanting to become friends with someone, but yet it never really happens. Maybe there's never the time. Maybe you're too far apart, and I mean that literally.</p>
-<p>This is something I've observed over time, as friends move around and as people's lives grow, evolve, and change: the total friendship between two people evolves as a function of distance.</p>
-<div id="friend2-container" class="image-right" style="width: 300px;">
-  <canvas id="friend2-canvas"></canvas>
-  <small><center>
-    I think this is how we <i>want</i> or expect friendship to behave.
-  </center></small>
-</div>
-<script>plotFns({W: 300, H: 250, labels: ['Imagined'], xMin: 0, xMax: 2, yMin: 0, yMax: 1, showPlayButton: false}, 'friend2-canvas', (x, t) => 1-x/2);</script>
-
-<p>This means that two people, given the inclination to become friends, will see their friendship improve and decay based on their physical distance from each other&mdash;how far they live from each other. I think this makes intuitive sense. Two people who live together obviously see each other more than two people who live a continent apart. Yet what is surprising is that this function is not linear.</p>
-<p>Friendships, in my experience, are strengthened not by planned time together, but by <em>accidental</em> happenstance and the unplanned ability to simply spend time in the same place. If you live next door to a friend, spending time together is easy. Outside of your home, that friend is your <em>easiest</em> option for social interaction. You can share meals, woes, gossip, and even just yell over the fence to each other. That closeness is not a function of your effort to connect, but precisely because of the lack of effort you both needed to expend!</p>
-<p>Given suitable places to go, a coffee, dinner, or beer with friends nearby becomes a text message away.</p>
-<blockquote>
-<p>Beer at Ould Sod?</p>
-</blockquote>
-<div id="friend-container" class="image-right" style="width: 300px;">
-  <canvas id="friend-canvas"></canvas>
-  <small><center>
-    Friendship falls off quickly with distance, then that descent slows down.
-  </center></small>
-</div>
-<script>plotFns({W: 300, H: 250, labels: ['Friendship'], xMin: 0, xMax: 5, yMin: 0, yMax: 1, showPlayButton: false}, 'friend-canvas', (x, t) => Math.exp(-x));</script>
-
-<p>In business-speak: there is very little friction here. Again think of a friendship within a household. You don't schedule wine with dinner. You just see if your friend or partner wants some, then open the bottle. The need to schedule, especially with a calendar, is the sign of a friendship's formality. It's the sign that physical distance has intruded on your shared lives.</p>
-<p>Yet, I assume none of this is surprising. The important thing I've discovered is that this function of distance is <em>not linear</em> as I said. We expect that moving a <em>little</em> further away would have a proportional effect on the friendship.
-In practice though, it's exponential.</p>
-<p>This means that friendship, given no additional effort, will decay much faster than you think. Moving a block away is worse than being next door by a surprising amount. Moving across town marks the end of an era. Sure, given time and deliberate effort (and lots of calendars) you can overcome the barrier of distance. The internet has helped here too, but scheduled time and video calls are no basis for the same friendships that occur naturally in backyards, on doorsteps, or at nearby restaurants, coffeeshops, and bar counters.</p>
-<p>There's an <a href="https://www.reddit.com/r/Urbanism/comments/mbl0es/half_the_reason_folks_romanticize_college_is/">old meme</a>:</p>
-<div class="image-right" style="width: 240px;">
-  <img src="/images/blog/shared-coffee.jpg" style="max-width: 100%;">
-  <small><center>Photo: mine</center></small>
-</div>
-
-<blockquote>
-<p>Half the reason folks romanticize college is because it's the last time most folks lived in dense, walkable neighborhoods focused on providing community during plentiful off-hours.</p>
-</blockquote>
-<p>I've been lucky enough to be able to live in a vibrant, walkable, and <a href="https://en.wikipedia.org/wiki/Third_place">third-place abundant</a> neighborhood for over a decade. What's more I've been luckier still in that many of my friends live within walking distance. I grew up in a small neighborhood with several kids down the street to play with. In a way I still have that, for now.</p>
-<p>What it means though is that to be nearby is to be part of a group of friends who are just simply closer than my other friends, even if we weren't all that close to begin with. It's just easier to hang out, easier to spend time, and friendship, if anything, is a function of time spent together. That time is a function of effort, of shared interest, and importantly the exponential of distance.</p>]]></description></item></channel></rss>
+</div>]]></description></item></channel></rss>
