@@ -672,6 +672,11 @@ ol.pagefind-ui__results {
   color: #666;
 }
 
+.stream-feature-reading-time {
+  font-size: 0.82rem;
+  color: #666;
+}
+
 .stream-feature-img {
   float: right;
   width: 135px;
@@ -709,6 +714,11 @@ ol.pagefind-ui__results {
 }
 
 .stream-date {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.stream-reading-time {
   font-size: 0.8rem;
   color: #555;
 }
